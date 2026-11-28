@@ -48,11 +48,6 @@ class StatisticsService {
   static Future<void> _updateStreak() async {
     final today = DateTime.now();
     final todayKey = '${today.year}-${today.month}-${today.day}';
-    final yesterdayKey = () {
-      final yesterday = today.subtract(const Duration(days: 1));
-      return '${yesterday.year}-${yesterday.month}-${yesterday.day}';
-    }();
-
     // Đánh dấu hôm nay đã ôn tập
     await _streakBox.put(todayKey, true);
 

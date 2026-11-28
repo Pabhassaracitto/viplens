@@ -36,7 +36,7 @@ jobs:
               parts = raw_line.split('|', 6)
               if len(parts) != 7:
                   continue
-              severity, _, code, message, file, line, column = parts
+              severity, _, code, file, line, column, message = parts
               level = severity.lower()
               if level not in {'error', 'warning', 'notice'}:
                   continue
