@@ -16,7 +16,7 @@ class NotificationService {
     _reviewNavigationHandler = handler;
     if (handler != null && _pendingReviewNavigation) {
       _pendingReviewNavigation = false;
-      WidgetsBinding.instance.addPostFrameCallback((_) => handler());
+      handler();
     }
   }
 
