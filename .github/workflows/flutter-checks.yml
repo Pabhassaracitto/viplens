@@ -23,7 +23,29 @@ jobs:
         run: flutter pub get
 
       - name: Analyze
-        run: flutter analyze
+        shell: bash
+        run: |
+          set +e
+          dart analyze --format machine > analyzer-output.txt 2>&1
+          analyze_status=$?
+          cat analyzer-output.txt
+          python3 - <<'PY'
+          from pathlib import Path
+
+          for raw_line in Path('analyzer-output.txt').read_text().splitlines():
+              parts = raw_line.split('|', 6)
+              if len(parts) != 7:
+                  continue
+              severity, _, code, message, file, line, column = parts
+              level = severity.lower()
+              if level not in {'error', 'warning', 'notice'}:
+                  continue
+              message = (message.replace('%', '%25')
+                         .replace('\r', '%0D')
+                         .replace('\n', '%0A'))
+              print(f'::{level} file={file},line={line},col={column},title={code}::{message}')
+          PY
+          exit "$analyze_status"
 
   test:
     runs-on: ubuntu-latest

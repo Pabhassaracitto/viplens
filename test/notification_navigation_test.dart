@@ -2,8 +2,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:viplens/services/notification_service.dart';
 
 void main() {
-  TestWidgetsFlutterBinding.ensureInitialized();
-
   tearDown(() {
     NotificationService.setReviewNavigationHandler(null);
   });
@@ -17,14 +15,10 @@ void main() {
     expect(openedReview, isTrue);
   });
 
-  testWidgets('queues a review notification received during cold start', (
-    tester,
-  ) async {
+  test('queues a review notification received during cold start', () {
     var openedReview = false;
     NotificationService.handleNotificationPayload('review');
     NotificationService.setReviewNavigationHandler(() => openedReview = true);
-
-    await tester.pump();
 
     expect(openedReview, isTrue);
   });
